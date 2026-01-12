@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | Digital Creative Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: rgba(18, 18, 30, 0.85);
+            --primary: #00d9ff;
+            --secondary: #9d4edd;
+            --accent: #00ffcc;
+            --text-light: #f0f0f0;
+            --text-gray: #a0a0c0;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow-glow: 0 0 20px rgba(0, 217, 255, 0.3);
+            --whatsapp: #25D366;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(0, 217, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(157, 78, 221, 0.05) 0%, transparent 20%);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Floating WhatsApp Button */
+        .float-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background-color: var(--whatsapp);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        .float-whatsapp i {
+            font-size: 32px;
+            color: white;
+        }
+        
+        .float-call {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0, 217, 255, 0.4);
+        }
+        
+        .float-call i {
+            font-size: 24px;
+            color: white;
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background-color: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-cta {
+            background-color: var(--primary);
+            color: var(--bg-dark);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 30px;
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .nav-cta:hover {
+            transform: translateY(-3px);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 120px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.8rem, 5vw, 4.8rem);
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 22px;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            max-width: 700px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 36px;
+            border-radius: 10px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 17px;
+            border: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--bg-dark);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 217, 255, 0.5);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(0, 217, 255, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        /* Services Section */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 70px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 35px 30px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.7s;
+        }
+        
+        .service-card:hover::before {
+            left: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .service-icon {
+            font-size: 36px;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+        
+        .service-title {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        
+        .service-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .service-desc {
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .service-cta {
+            background-color: var(--primary);
+            color: var(--bg-dark);
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .service-cta:hover {
+            background-color: #00c4e8;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 217, 255, 0.4);
+        }
+        
+        /* Why Choose Us */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 40px 25px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+        
+        .feature-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        
+        /* Process Section */
+        .process-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-top: 60px;
+            position: relative;
+        }
+        
+        .process-step {
+            text-align: center;
+            width: 18%;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 900;
+            margin: 0 auto 25px;
+            color: var(--primary);
+        }
+        
+        .step-title {
+            font-weight: 800;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .step-desc {
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+        
+        /* Portfolio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .portfolio-item {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            height: 300px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 10, 15, 0.9), transparent);
+            padding: 30px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.05);
+        }
+        
+        /* Pricing Packages */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .pricing-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 50px 40px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            transition: all 0.4s;
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .pricing-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .pricing-price {
+            font-size: 52px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 50px;
+        }
+        
+        .pricing-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--glass-border);
+            color: var(--text-gray);
+        }
+        
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .testimonial-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px 35px;
+            border: 1px solid var(--glass-border);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 25px;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 22px;
+        }
+        
+        .stars {
+            color: #FFD700;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            padding: 100px 0;
+            background: linear-gradient(to bottom, transparent, rgba(0, 217, 255, 0.07));
+            border-radius: 30px 30px 0 0;
+            margin-top: 50px;
+        }
+        
+        .contact-title {
+            font-size: 52px;
+            font-weight: 900;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .contact-subtitle {
+            font-size: 24px;
+            color: var(--text-gray);
+            margin-bottom: 60px;
+        }
+        
+        .phone-display {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 40px 0;
+            letter-spacing: 1px;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 40px;
+            border-radius: 12px;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        
+        .whatsapp-btn {
+            background-color: var(--whatsapp);
+            color: white;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #1da851;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        .call-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .call-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 217, 255, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 70px 0 40px;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            background-color: rgba(10, 10, 15, 0.8);
+        }
+        
+        .footer-logo {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .footer-contact {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 30px 0;
+            color: var(--text-light);
+        }
+        
+        .copyright {
+            color: var(--text-gray);
+            margin-top: 50px;
+            font-size: 15px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .process-step {
+                width: 30%;
+                margin-bottom: 50px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 10, 15, 0.98);
+                flex-direction: column;
+                padding: 30px;
+                text-align: center;
+                border-top: 1px solid var(--glass-border);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 20px 0;
+            }
+            
+            .nav-cta {
+                margin-left: 0;
+                margin-top: 20px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-btn {
+                width: 100%;
+                max-width: 350px;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-step {
+                width: 48%;
+            }
+            
+            .portfolio-grid, .pricing-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-title {
+                font-size: 42px;
+            }
+            
+            .phone-display {
+                font-size: 28px;
+            }
+            
+            .float-whatsapp {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .float-call {
+                width: 50px;
+                height: 50px;
+                bottom: 90px;
+                right: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .process-step {
+                width: 100%;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating WhatsApp & Call Buttons -->
+    <a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20services.%20Please%20share%20details." class="float-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <a href="tel:+917415837383" class="float-call">
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">NEXUS</div>
+                <ul class="nav-links">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#why">Why Us</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#pricing">Packages</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20services.%20Please%20share%20details." class="nav-cta" target="_blank">WhatsApp Now</a></li>
+                </ul>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>We Design, Build & Scale Digital Brands.</h1>
+                <p>From PPTs to E-commerce — everything your brand needs.</p>
+                <div class="cta-buttons">
+                    <a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20services.%20Please%20share%20details." class="btn btn-primary" target="_blank">
+                        <i class="fab fa-whatsapp"></i> &nbsp; Get Started
+                    </a>
+                    <a href="#services" class="btn btn-secondary">View Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Digital Services</h2>
+            <div class="services-grid">
+                <!-- PPT Design -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="service-title">Professional PPT Design</h3>
+                    <div class="service-price">₹1,000 – ₹5,000</div>
+                    <p class="service-desc">Investor-ready, boardroom-perfect presentations that close deals. 10-30 slides with data visualization and professional design.</p>
+                    <a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20PPT%20Design%20service.%20Please%20share%20details." class="service-cta" target="_blank">
+                        <i class="fab fa-whatsapp"></i> &nbsp; Order Now
+                    </a>
+                </div>
+                
+                <!-- Poster & Creatives -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-palette"></i></div>
+                    <h3 class="service-title">Poster & Graphic Creatives</h3>
+                    <div class="service-price">₹500 – ₹3,000 per design</div>
+                    <p class="service-desc">Eye-catching visuals that stop scrolls and drive engagement. Social media posts, banners, ads, and print materials.</p>
+                    <a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20Poster%20%26%20Graphic%20Creatives%20service.%20Please%20share%20details." class="service-cta" target="_blank">
+                        <i class="fab fa-whatsapp"></i> &nbsp; Order Now
+                    </a>
+                </div>
+                
+                <!-- Website Development -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-code"></i></div>
+                    <h3 class="service-title">Business Website Development</h3>
+                    <div class="service-price">₹15,000 – ₹45,000</div>
+                    <p class="service-desc">Fast, responsive, conversion-optimized websites that work. Custom design, development, and mobile optimization.</p>
+                    <a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20Business%20Website%20Development%20service.%20Please%20share%20details." class="service-cta" target="_blank">
+                        <i class="fab fa-whatsapp"></i> &nbsp; Order Now
+                    </a>
+                </div>
+                
+                <!-- E-commerce Solutions -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <h3 class="service-title">E-commerce Store Setup</h3>
+                    <div class="service-price">₹40,000 – ₹1,50,000</div>
+                    <p class="service-desc">Full-store setups that convert browsers into buyers. Product uploads, payment integration, and mobile optimization.</p>
+                    <a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20E-commerce%20Store%20Setup%20service.%20Please%20share%20details." class="service-cta" target="_blank">
+                        <i class="fab fa-whatsapp"></i> &nbsp; Order Now
+                    </a>
+                </div>
+                
+                <!-- Store Management -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-store"></i></div>
+                    <h3 class="service-title">Store Management Services</h3>
+                    <div class="service-price">₹8,000 – ₹30,000 / month</div>
+                    <p class="service-desc">End-to-end ops, inventory, order processing, and sales optimization. Daily management and reporting.</p>
+                    <a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20Store%20Management%20Services.%20Please%20share%20details." class="service-cta" target="_blank">
+                        <i class="fab fa-whatsapp"></i> &nbsp; Order Now
+                    </a>
+                </div>
+                
+                <!-- Captions & Content -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-feather-alt"></i></div>
+                    <h3 class="service-title">Social Media Captions</h3>
+                    <div class="service-price">₹50 – ₹300 per caption</div>
+                    <p class="service-desc">Scroll-stopping copy that builds brands and community. Platform-optimized captions for Instagram, LinkedIn, Twitter.</p>
+                    <a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20Social%20Media%20Captions%20service.%20Please%20share%20details." class="service-cta" target="_blank">
+                        <i class="fab fa-whatsapp"></i> &nbsp; Order Now
+                    </a>
+                </div>
+                
+                <!-- Short-Form Videos -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-video"></i></div>
+                    <h3 class="service-title">Short-Form Videos (Reels/Shorts)</h3>
+                    <div class="service-price">₹1,500 – ₹5,000 per video</div>
+                    <p class="service-desc">Reels/Shorts engineered for virality and reach. Scripting, editing, effects, and platform optimization.</p>
+                    <a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20Short-Form%20Videos%20service.%20Please%20share%20details." class="service-cta" target="_blank">
+                        <i class="fab fa-whatsapp"></i> &nbsp; Order Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why">
+        <div class="container">
+            <h2 class="section-title">Why Choose Nexus</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3 class="feature-title">Fast Turnaround</h3>
+                    <p>We work at startup speed. No delays, only results. 24-72 hour delivery for most services.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon"><i class="fas fa-indian-rupee-sign"></i></div>
+                    <h3 class="feature-title">Affordable & Transparent</h3>
+                    <p>No hidden costs. Clear pricing upfront. Premium quality without corporate price tags.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="feature-title">Business-Oriented Designs</h3>
+                    <p>Every pixel, every word is designed to convert and drive measurable business results.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3 class="feature-title">One-Stop Digital Solution</h3>
+                    <p>From idea to execution—we handle it all. One agency for all your digital needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="process-container">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Message Us</h3>
+                    <p class="step-desc">Contact us via WhatsApp with your requirements.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Share Details</h3>
+                    <p class="step-desc">Share your project details, references, and goals.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Get Quote</h3>
+                    <p class="step-desc">Receive transparent pricing and timeline.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Delivery</h3>
+                    <p class="step-desc">Get your project delivered on time, on spec.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <h3 class="step-title">Support</h3>
+                    <p class="step-desc">Ongoing support and revisions as needed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title">Portfolio</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-img" style="background: linear-gradient(45deg, #0a0a0f, #1a1a2e); display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: 800; font-size: 24px;">
+                        PPT SLIDES
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3 style="font-size: 22px; margin-bottom: 10px;">Corporate Presentation</h3>
+                        <p>Investor pitch deck for tech startup</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-img" style="background: linear-gradient(45deg, #0a0a0f, #16213e); display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: 800; font-size: 24px;">
+                        POSTER DESIGNS
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3 style="font-size: 22px; margin-bottom: 10px;">Marketing Campaign</h3>
+                        <p>Social media posters for fashion brand</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-img" style="background: linear-gradient(45deg, #0a0a0f, #0f3460); display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: 800; font-size: 24px;">
+                        E-COMMERCE STORE
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3 style="font-size: 22px; margin-bottom: 10px;">Online Store</h3>
+                        <p>Complete e-commerce setup for skincare brand</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Packages -->
+    <section id="pricing">
+        <div class="container">
+            <h2 class="section-title">Packages</h2>
+            <div class="pricing-grid">
+                <!-- Starter -->
+                <div class="pricing-card">
+                    <h3 class="pricing-title">Starter</h3>
+                    <div class="pricing-price">₹8,000<span style="font-size: 18px;">/month</span></div>
+                    <ul class="pricing-features">
+                        <li>5 Graphic Creatives</li>
+                        <li>10 Social Media Captions</li>
+                        <li>1 Short-Form Video</li>
+                        <li>Basic Website Updates</li>
+                        <li>Email Support</li>
+                    </ul>
+                    <a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20STARTER%20package.%20Please%20share%20details." class="btn btn-primary" target="_blank">
+                        <i class="fab fa-whatsapp"></i> &nbsp; WhatsApp Now
+                    </a>
+                </div>
+                
+                <!-- Growth -->
+                <div class="pricing-card featured">
+                    <h3 class="pricing-title">Growth</h3>
+                    <div class="pricing-price">₹20,000<span style="font-size: 18px;">/month</span></div>
+                    <ul class="pricing-features">
+                        <li>15 Graphic Creatives</li>
+                        <li>30 Social Media Captions</li>
+                        <li>4 Short-Form Videos</li>
+                        <li>Website Development</li>
+                        <li>Store Management</li>
+                        <li>Priority Support</li>
+                    </ul>
+                    <a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20GROWTH%20package.%20Please%20share%20details." class="btn btn-primary" target="_blank">
+                        <i class="fab fa-whatsapp"></i> &nbsp; WhatsApp Now
+                    </a>
+                </div>
+                
+                <!-- Premium -->
+                <div class="pricing-card">
+                    <h3 class="pricing-title">Premium</h3>
+                    <div class="pricing-price">₹75,000+</div>
+                    <ul class="pricing-features">
+                        <li>Complete Digital Suite</li>
+                        <li>Unlimited Creatives</li>
+                        <li>Advanced E-commerce</li>
+                        <li>Full Store Management</li>
+                        <li>Video Production</li>
+                        <li>Dedicated Account Manager</li>
+                    </ul>
+                    <a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20PREMIUM%20package.%20Please%20share%20details." class="btn btn-primary" target="_blank">
+                        <i class="fab fa-whatsapp"></i> &nbsp; WhatsApp Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Client Results</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Nexus delivered our investor PPT in 48 hours. We secured ₹50L funding. Their work is precise, professional, and impactful."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RK</div>
+                        <div>
+                            <h4>Rahul Kapoor</h4>
+                            <p>Founder, TechFlow Startup</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Our e-commerce sales grew 240% after Nexus rebuilt our store. Fast, professional, and worth every rupee."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PS</div>
+                        <div>
+                            <h4>Priya Sharma</h4>
+                            <p>Owner, UrbanGear Co.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Their short-form videos went viral—3M views in a week. Nexus knows how to engineer content that spreads."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AM</div>
+                        <div>
+                            <h4>Arjun Mehta</h4>
+                            <p>Content Creator</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="contact-title">Let's Build Your Brand</h2>
+            <p class="contact-subtitle">Ready to scale? Message us directly on WhatsApp.</p>
+            
+            <div class="phone-display">
+                <i class="fas fa-phone-alt"></i> +91 7415837383
+            </div>
+            
+            <div class="contact-buttons">
+                <a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20services.%20Please%20share%20details." class="contact-btn whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Now
+                </a>
+                <a href="tel:+917415837383" class="contact-btn call-btn">
+                    <i class="fas fa-phone-alt"></i> Call Now
+                </a>
+            </div>
+            
+            <p style="margin-top: 50px; color: var(--text-gray); font-size: 18px;">
+                Response time: <strong style="color: var(--accent);">Under 15 minutes</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">NEXUS</div>
+            <p>Digital Creative Agency | Fast. Premium. Results.</p>
+            <div class="footer-contact">
+                <i class="fas fa-phone-alt"></i> +91 7415837383
+            </div>
+            <p style="color: var(--text-gray); margin: 20px 0; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Professional PPT Design • Posters & Creatives • Website Development • E-commerce • Store Management • Social Media • Short-Form Videos
+            </p>
+            <div class="contact-buttons" style="margin-top: 40px;">
+                <a href="https://wa.me/917415837383?text=Hi,%20I'm%20interested%20in%20your%20services.%20Please%20share%20details." class="contact-btn whatsapp-btn" target="_blank" style="padding: 15px 30px;">
+                    <i class="fab fa-whatsapp"></i> Start Project on WhatsApp
+                </a>
+            </div>
+            <p class="copyright">© 2025 Nexus Digital Creative Agency. All rights reserved. | +91 7415837383</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+        
+        // Smooth scrolling for navigation links (except WhatsApp links)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                if(this.getAttribute('href') === '#') return;
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add hover effects to service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Sticky header background on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(10, 10, 15, 0.98)';
+                header.style.backdropFilter = 'blur(20px)';
+            } else {
+                header.style.backgroundColor = 'rgba(10, 10, 15, 0.95)';
+                header.style.backdropFilter = 'blur(15px)';
+            }
+        });
+        
+        // Auto-close mobile menu on scroll
+        window.addEventListener('scroll', function() {
+            document.querySelector('.nav-links').classList.remove('active');
+        });
+    </script>
+</body>
+</html>
